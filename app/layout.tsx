@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  verification: { google: "8904CI3Xg6XRAu_5zs1a_V9JPx0i514j9s_rrbCXhRg" },
 };
 
 export const viewport: Viewport = { themeColor: "#0c171c" };
