@@ -20,7 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <ul className="grid content-start gap-2 font-semibold">
             <li><a href={`mailto:${site.email}`} className="break-all underline underline-offset-4">{site.email}</a></li>
             <li><Link href="/about#hiring" className="underline underline-offset-4">Hiring? Start here</Link></li>
-            <li><a href={site.linkedin} className="underline underline-offset-4">Marcus on LinkedIn</a></li>
+            <li><a href={site.linkedin} className="underline underline-offset-4">LinkedIn</a></li>
             <li className="mt-6 font-normal">© 2026 LTP Media Agency</li>
           </ul>
         </div>
