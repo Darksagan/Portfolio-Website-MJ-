@@ -83,7 +83,7 @@ export default function Home() {
   const [coat, luma, glow, camina, urban, travel, course] = ["long-coat", "luma-bag", "luxe-glow", "camina-rivera", "urban-style", "travel", "ai-course"].map((s) => adBySlug(s)!);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: site.url, email: site.email, description: site.description, founder: { "@type": "Person", name: "Marcus Johnson", sameAs: site.linkedin }, areaServed: "Worldwide", knowsAbout: ["UGC videos", "Social media management", "Social media audits"] }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: site.url, email: site.email, description: site.description, foundingDate: "2019", founder: { "@type": "Person", name: "Marcus Johnson", sameAs: site.linkedin }, areaServed: "Worldwide", knowsAbout: ["UGC videos", "Social media management", "Social media audits"] }) }} />
       <Film chapters={chapters} intro />
 
       <section className="on-dark overflow-hidden bg-ink py-24 text-bone md:py-36" id="ugc">

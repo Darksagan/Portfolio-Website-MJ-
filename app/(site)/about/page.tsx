@@ -16,7 +16,7 @@ const skills = [
 export default function About() {
   return (
     <>
-      <PageHead title="Hi, I'm Marcus. I make UGC and run social media." img="/img/head-desert.jpg" pos="50% 40%"><p>LTP is my agency. I&apos;ve spent more than ten years in digital, across design, development and marketing.</p></PageHead>
+      <PageHead title="Hi, I'm Marcus. I make UGC and run social media." img="/img/head-desert.jpg" pos="50% 40%"><p>I started LTP in 2019, and I&apos;ve spent more than ten years in digital, across design, development and marketing.</p></PageHead>
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div className="prose-ltp lede max-w-[40rem]">
