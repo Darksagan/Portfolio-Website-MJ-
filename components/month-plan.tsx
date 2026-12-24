@@ -45,7 +45,7 @@ export function MonthPlan({ only }: { only?: string }) {
             {(Object.keys(goals) as Goal[]).map((g) => <li key={g} className="flex items-center gap-3 font-semibold"><span className={`size-5 rounded ${tone[g]}`} aria-hidden />{goals[g].name}: {b.plan.filter((x) => x.goal === g).length} posts</li>)}
           </ul>
           <p className="mt-6 leading-snug">A sample plan for an invented {b.name.toLowerCase()} account. Yours starts with your customers&apos; questions.</p>
-          {!only && <Link href={`/social-media-management/${industries.find((x) => x.biz === b.id)!.slug}`} className="link mt-3 inline-block">More for {b.name.toLowerCase()}</Link>}
+          {!only && <Link href={`/social-media-management/${industries.find((x) => x.biz === b.id)!.slug}`} className="link mt-3 inline-block">{`See the full ${b.name.toLowerCase()} page`}</Link>}
         </div>
       </div>
     </div>

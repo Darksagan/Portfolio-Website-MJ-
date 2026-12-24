@@ -28,21 +28,23 @@ export function Film({ chapters, dock = true, intro = false }: { chapters: Chapt
     const loaded = new Set<number>();
     const load = (i: number) => {
       const v = vids.current[i];
-      if (!v || loaded.has(i)) return;
+      if (!v || saver || loaded.has(i)) return;
       loaded.add(i);
       v.src = `/film/${chapters[i].video}${phone ? "-m" : ""}.mp4`;
-      v.poster = `/film/${chapters[i].video}${phone ? "-m" : ""}.jpg`;
+      if (i || !intro) v.poster = `/film/${chapters[i].video}${phone ? "-m" : ""}.jpg`;
       v.load();
       if (still) return;
       // iOS only paints seeked frames after a first play
       v.play().then(() => v.pause()).catch(() => {});
     };
-    let raf = 0, visible = false, last = -1, t0 = 0;
+    // Data saver: keep the stills, skip the film
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    let raf = 0, visible = false, last = -1, t0 = 0, ready = false, idle = 0, seen = -1;
     let px = 0, py = 0, mx = 0, my = 0;
 
     const frame = (now: number) => {
-      raf = visible ? requestAnimationFrame(frame) : 0;
-      if (!t0) t0 = now;
+      if (!t0 && ready) t0 = now;
+      const y = window.scrollY;
       const mid = window.innerHeight;
       let cur = 0;
       const prog = arts.current.map((a, i) => {
@@ -63,7 +65,10 @@ export function Film({ chapters, dock = true, intro = false }: { chapters: Chapt
         w.style.visibility = o < 0.01 ? "hidden" : "visible";
         if (!still) w.style.transform = `translate3d(0, ${(leave < 1 && !end ? (1 - leave) * -60 : 0).toFixed(1)}px, 0)`;
       });
-      load(cur); if (now - t0 > 900) { load(Math.min(cur + 1, chapters.length - 1)); }
+      if (ready) load(cur);
+      if (y > 40 || !intro) load(Math.min(cur + 1, chapters.length - 1));
+      let moving = !ready || y !== seen;
+      seen = y;
 
       vids.current.forEach((v, i) => {
         if (!v) return;
@@ -75,32 +80,43 @@ export function Film({ chapters, dock = true, intro = false }: { chapters: Chapt
         v.style.transform = `translate3d(${mx * -14}px, ${my * -9}px, 0) scale(${still ? 1 : 1.03})`;
         if (!v.duration || !Number.isFinite(v.duration)) return;
         const lead = intro && i === 0 ? INTRO : 0;
-        const auto = lead ? lead * (1 - Math.pow(1 - clamp((now - t0) / 2600), 3)) : 0;
+        const auto = lead && t0 ? lead * (1 - Math.pow(1 - clamp((now - t0) / 2600), 3)) : 0;
         const goal = still ? v.duration * 0.4 : Math.min(v.duration - 0.05, auto + (i < chapters.length - 1 ? clamp(prog[i] / (1 - OVERLAP)) : prog[i]) * (v.duration - lead));
         at[i] += (goal - at[i]) * 0.16;
-        if (Math.abs(goal - at[i]) < 0.004) at[i] = goal;
+        if (Math.abs(goal - at[i]) < 0.004) at[i] = goal; else moving = true;
+        if (lead && t0 && now - t0 < 2700) moving = true;
         if (!v.seeking && Math.abs(v.currentTime - at[i]) > 0.016) v.currentTime = at[i];
       });
-      if (!still) { mx += (px - mx) * 0.06; my += (py - my) * 0.06; }
+      if (!still) { mx += (px - mx) * 0.06; my += (py - my) * 0.06; if (Math.abs(px - mx) + Math.abs(py - my) > 0.004) moving = true; }
+      if (vids.current.some((v, i) => v && loaded.has(i) && (v.seeking || v.readyState < 2) && v.style.visibility === "visible")) moving = true;
 
       const r = el.getBoundingClientRect();
       if (head.current) head.current.style.left = `${clamp(-r.top / (r.height - mid)) * 100}%`;
       if (cur !== last) { last = cur; setActive(cur); }
+      // Rest when nothing changes, so an idle page costs nothing
+      idle = moving ? 0 : idle + 1;
+      raf = visible && idle < 20 ? requestAnimationFrame(frame) : 0;
     };
+    const wake = () => { idle = 0; if (visible && !raf) raf = requestAnimationFrame(frame); };
+    // Words and the first still come first. The film loads once the page has settled, or on the first scroll.
+    const begin = () => { if (!ready) { ready = true; wake(); } };
+    let timer = 0;
+    const settle = () => { timer = window.setTimeout(begin, phone ? 1200 : 200); };
+    if (document.readyState === "complete") settle(); else window.addEventListener("load", settle, { once: true });
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       setShown(e.isIntersecting && e.boundingClientRect.bottom > window.innerHeight * 0.9);
-      if (visible && !raf) raf = requestAnimationFrame(frame);
+      wake();
     }, { threshold: [0, 0.01, 0.05, 0.1, 0.15, 0.2] });
     io.observe(el);
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(0); near.disconnect(); } }, { rootMargin: "120% 0px" });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!intro) { ready = true; load(0); } near.disconnect(); } }, { rootMargin: "120% 0px" });
     near.observe(el);
-    const move = (e: PointerEvent) => { if (e.pointerType === "mouse") { px = (e.clientX / window.innerWidth) * 2 - 1; py = (e.clientY / window.innerHeight) * 2 - 1; } };
-    const onScroll = () => setShown(el.getBoundingClientRect().bottom > window.innerHeight * 0.98);
+    const move = (e: PointerEvent) => { if (e.pointerType === "mouse") { px = (e.clientX / window.innerWidth) * 2 - 1; py = (e.clientY / window.innerHeight) * 2 - 1; wake(); } };
+    const onScroll = () => { if (window.scrollY > 4) begin(); wake(); setShown(el.getBoundingClientRect().bottom > window.innerHeight * 0.98); };
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); io.disconnect(); near.disconnect(); window.removeEventListener("pointermove", move); window.removeEventListener("scroll", onScroll); };
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(timer); window.removeEventListener("load", settle); io.disconnect(); near.disconnect(); window.removeEventListener("pointermove", move); window.removeEventListener("scroll", onScroll); };
   }, [chapters, intro, dock]);
 
   const seek = useCallback((x: number, bar: HTMLElement) => {
@@ -113,9 +129,13 @@ export function Film({ chapters, dock = true, intro = false }: { chapters: Chapt
   return (
     <div ref={root} data-film className="on-dark relative bg-ink text-bone">
       <div ref={stage} className="sticky top-0 h-svh overflow-hidden" aria-hidden>
+        <picture>
+          <source media="(max-width: 47.99rem)" srcSet={`/film/${chapters[0].video}-m.webp`} type="image/webp" />
+          <img src={`/film/${chapters[0].video}.webp`} alt="" fetchPriority={intro ? "high" : "low"} loading={intro ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full scale-[1.03] object-cover" />
+        </picture>
         {chapters.map((c, i) => (
           <video key={c.id} ref={(v) => { vids.current[i] = v; }} muted playsInline preload="none" tabIndex={-1}
-            className="absolute inset-0 size-full object-cover will-change-transform" style={{ zIndex: i, visibility: i ? "hidden" : "visible", objectPosition: c.pos, backgroundImage: i ? undefined : `url(/film/${c.video}.jpg)`, backgroundSize: "cover", backgroundPosition: "center" }} />
+            className="absolute inset-0 size-full object-cover will-change-transform" style={{ zIndex: i, visibility: i ? "hidden" : "visible", objectPosition: c.pos }} />
         ))}
         <div className="grain z-20" />
         <div className="absolute inset-0 z-20 bg-linear-to-b from-ink/60 via-transparent via-25% to-ink/55" />

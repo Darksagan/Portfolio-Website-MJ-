@@ -90,10 +90,10 @@ export default function Home() {
         <div className="wrap grid items-center gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
           <div>
             <h2 className="t-page max-w-[11ch]">People skip ads. They watch people.</h2>
-            <p className="lede mt-7 max-w-[36rem]">So we make videos that belong in the feed: a wet jacket at a bus stop, a glass of water over a coat. They feel like a post and work like an ad. You send photos of what you sell, and you never have to go on camera.</p>
+            <p className="lede mt-7 max-w-[36rem]">So we make videos that belong in the feed: a grilled cheese pulled apart, a leak behind a wall, a wet jacket at a bus stop. They feel like a post and work like an ad. You send photos of what you sell, and you never have to go on camera.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact?for=ugc" className="btn btn-amber">Ask about UGC</Link>
-              <Link href="/work#vertical" className="btn btn-line">Watch all twelve</Link>
+              <Link href="/work#vertical" className="btn btn-line">Watch all fifteen</Link>
             </div>
           </div>
           <FeedPhone className="mx-auto w-full max-w-[19rem]" />

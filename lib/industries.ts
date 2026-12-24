@@ -11,7 +11,7 @@ export type Industry = {
 
 export const industries: Industry[] = [
   {
-    slug: "restaurants", biz: "restaurant", name: "Restaurants", plural: "restaurants", img: "/img/head-city.jpg", pos: "50% 35%", cut: "coat",
+    slug: "restaurants", biz: "restaurant", name: "Restaurants", plural: "restaurants", img: "/img/head-city.jpg", pos: "50% 35%", cut: "dish",
     headline: "Social media that fills tables.", lede: "People decide where to eat with their phone in their hand. We keep your restaurant in front of them, make the food look the way it tastes, and answer before they pick somewhere else.",
     description: "Social media management and UGC videos for restaurants across the US. Food videos, weekly posts and fast replies that turn hungry scrollers into bookings.",
     stop: [
@@ -38,7 +38,7 @@ export const industries: Industry[] = [
     ],
   },
   {
-    slug: "salons", biz: "salon", name: "Salons", plural: "salons", img: "/img/serum-face.jpg", pos: "60% 30%", cut: "glow",
+    slug: "salons", biz: "salon", name: "Salons", plural: "salons", img: "/img/serum-face.jpg", pos: "60% 30%", cut: "salon",
     headline: "Social media that fills the chair.", lede: "Clients pick a stylist by scrolling through their work. We show yours properly, week after week, and turn 'how much for this?' into an appointment.",
     description: "Social media management and UGC videos for hair, nail and beauty salons across the US. Before-and-afters, weekly posts and replies that turn followers into appointments.",
     stop: [
@@ -65,7 +65,7 @@ export const industries: Industry[] = [
     ],
   },
   {
-    slug: "home-services", biz: "trades", name: "Home services", plural: "home service companies", img: "/img/head-house.jpg", pos: "50% 50%", cut: "coat-rain",
+    slug: "home-services", biz: "trades", name: "Home services", plural: "home service companies", img: "/img/head-house.jpg", pos: "50% 50%", cut: "leak",
     headline: "Be the name they already know when it breaks.", lede: "Nobody follows a plumber for fun. They remember the one who showed them which valve to turn. We make you that company, so you're the first call and not the third quote.",
     description: "Social media management and UGC videos for plumbers, HVAC, electricians, roofers and contractors across the US. Helpful videos and fast replies that bring in local jobs.",
     stop: [

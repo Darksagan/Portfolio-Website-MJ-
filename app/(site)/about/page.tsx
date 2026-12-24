@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = { title: "About Marcus Johnson and LTP", description: "LTP Media Agency is run by Marcus Johnson, who makes UGC videos and manages social media for businesses.", alternates: { canonical: "/about" } };
 
 const skills = [
-  { name: "UGC video", what: "Ideas, scripts, directing, editing for feeds and captions.", see: ["/work#vertical", "Twelve UGC videos"] },
+  { name: "UGC video", what: "Ideas, scripts, directing, editing for feeds and captions.", see: ["/work#vertical", "Fifteen UGC videos"] },
   { name: "Social media management", what: "Monthly plans, posts, replies and reports people read.", see: ["/services#month", "A sample month"] },
   { name: "Creative strategy", what: "Finding the reason to stop, then testing different openings.", see: ["/work/long-coat", "The coat film breakdown"] },
   { name: "Design and build", what: "Landing pages and sites in Next.js, TypeScript and Tailwind. This one included.", see: ["/work#websites", "Live sites"] },

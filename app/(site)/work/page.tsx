@@ -17,7 +17,7 @@ export default function Work() {
         </nav>
       </PageHead>
       <section id="vertical" className="on-dark overflow-hidden bg-ink py-16 text-white md:py-24">
-        <div className="wrap mb-9"><h2 className="t-1">UGC videos</h2><p className="lede mt-3 max-w-[38rem]">Twelve for Reels, TikTok and Shorts. Written to work with the sound off, because it usually is.</p></div>
+        <div className="wrap mb-9"><h2 className="t-1">UGC videos</h2><p className="lede mt-3 max-w-[38rem]">Fifteen for Reels, TikTok and Shorts. Written to work with the sound off, because it usually is.</p></div>
         <CutRail />
       </section>
       <section id="social" className="bg-stone py-20 md:py-28">

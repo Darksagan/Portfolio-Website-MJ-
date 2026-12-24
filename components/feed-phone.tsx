@@ -3,7 +3,7 @@ import { useState } from "react";
 import { cuts } from "@/lib/work";
 import { VerticalAd } from "./vertical-ad";
 
-const reel = ["coat-rain", "coat-water", "luma-callout", "camina", "glow"].map((id) => cuts.find((c) => c.id === id)!);
+const reel = ["coat-rain", "dish", "leak", "salon", "luma-callout"].map((id) => cuts.find((c) => c.id === id)!);
 
 /** A small feed you can flick through. Moves on by itself until you take over. */
 export function FeedPhone({ className = "" }: { className?: string }) {
@@ -14,7 +14,7 @@ export function FeedPhone({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <div className="rounded-[2.2rem] bg-black p-2 shadow-[0_40px_90px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/25">
-        <VerticalAd key={c.id} video={c.id} cues={c.cues} alt={c.alt} eager loop={taken} onEnded={() => { if (!taken) setI((n) => (n + 1) % reel.length); }} className="rounded-[1.75rem]" />
+        <VerticalAd key={c.id} video={c.id} cues={c.cues} alt={c.alt} loop={taken} onEnded={() => { if (!taken) setI((n) => (n + 1) % reel.length); }} className="rounded-[1.75rem]" />
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="font-semibold leading-tight">{c.brand}</p>

@@ -64,6 +64,7 @@
 
 /* Fine moving grain, so soft footage reads as film */
 .grain { position: absolute; inset: -110px; background: url(/film/grain.png); background-size: 165px; animation: grain 0.6s steps(1) infinite; pointer-events: none; }
+@media (max-width: 47.99rem) { .grain { display: none; } }
 @keyframes grain { 0% { transform: translate(0, 0); } 17% { transform: translate(-61px, 38px); } 33% { transform: translate(47px, -72px); } 50% { transform: translate(-28px, -45px); } 67% { transform: translate(83px, 21px); } 83% { transform: translate(-90px, 66px); } }
 
 .cap-pop { animation: cap-pop 0.28s var(--ease-punch) both; }

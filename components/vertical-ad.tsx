@@ -25,8 +25,11 @@ export function VerticalAd({ video, cues, alt, loop = true, onEnded, onTime, cla
       else v.pause();
     }, { threshold: 0.45 });
     io.observe(v);
-    return () => io.disconnect();
-  }, []);
+    // The still only loads when the video is getting close
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.poster = `/video/${video}.jpg`; near.disconnect(); } }, { rootMargin: "700px" });
+    near.observe(v);
+    return () => { io.disconnect(); near.disconnect(); };
+  }, [video]);
 
   useEffect(() => {
     const v = ref.current;
@@ -53,7 +56,7 @@ export function VerticalAd({ video, cues, alt, loop = true, onEnded, onTime, cla
   return (
     <div className={`group relative aspect-[9/16] overflow-hidden bg-ink [container-type:inline-size] ${className}`}>
       <video
-        ref={ref} src={`/video/${video}.mp4`} poster={`/video/${video}.jpg`} muted playsInline loop={loop}
+        ref={ref} src={`/video/${video}.mp4`} muted playsInline loop={loop}
         preload={eager ? "auto" : "none"} aria-label={alt} className="absolute inset-0 size-full object-cover"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={onEnded}
       />

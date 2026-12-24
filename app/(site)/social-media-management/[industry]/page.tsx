@@ -43,7 +43,7 @@ export default async function IndustryPage({ params }: Props) {
               {i.stop.map((s) => <div key={s.title} className="border-t-4 border-ink pt-5 md:grid md:grid-cols-[1fr_1.5fr] md:gap-10"><h3 className="t-2">{s.title}</h3><p className="lede max-md:mt-3">{s.body}</p></div>)}
             </div>
           </div>
-          <figure className="mx-auto w-full max-w-[19rem] self-center"><VerticalAd video={cut.id} cues={cut.cues} alt={cut.alt} className="rounded-2xl" /><figcaption className="mt-3 leading-snug">A UGC sample we made for an invented brand. <Link href="/work" className="link">See more</Link></figcaption></figure>
+          <figure className="mx-auto w-full max-w-[19rem] self-center"><VerticalAd video={cut.id} cues={cut.cues} alt={cut.alt} className="rounded-2xl" /><figcaption className="mt-3 leading-snug">A UGC sample we made for an invented brand. <Link href="/work" className="link">Watch all our UGC videos</Link></figcaption></figure>
         </div>
       </section>
 
