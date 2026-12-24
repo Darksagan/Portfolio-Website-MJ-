@@ -15,7 +15,7 @@ const shared: Cue[] = [
 export const hooks = [
   { id: "problem", name: "Name the pain", line: "Your tote is wrecking your shoulder.", why: "Works on people who feel the problem but haven't gone looking for a fix." },
   { id: "callout", name: "Call them out", line: "If you commute with a laptop, watch this.", why: "Fewer people stay. The ones who do are the ones who buy." },
-  { id: "result", name: "Show the result", line: "One bag. Laptop, bottle, gym kit. Done.", why: "Best for warm audiences who already know what they want." },
+  { id: "result", name: "Show the result", line: "One bag. Laptop, bottle, gym clothes. Done.", why: "Best for warm audiences who already know what they want." },
   { id: "curiosity", name: "Open a loop", line: "There's a reason this pocket is on the outside.", why: "Buys attention cheaply, so the next line has to pay it off fast." },
 ].map((h) => ({ ...h, video: `luma-${h.id}`, cues: [{ t: 0, text: h.line }, ...shared] }));
 
@@ -23,10 +23,10 @@ export const cuts: Cut[] = [
   { id: "coat-rain", brand: "Harrow", hook: "Before and after, same bus stop", seconds: 5, ad: "long-coat", alt: "A soaked man at a bus stop, then the same man dry in a black wool coat", cues: [{ t: 0, text: "Your coat gave up before you did." }, { t: 3, text: "This one won't." }] },
   { id: "coat-water", brand: "Harrow", hook: "Pour first, explain later", seconds: 5, ad: "long-coat", alt: "A glass of water poured over a black wool coat, beading and rolling off", cues: [{ t: 0, text: "Go on then." }, { t: 2.9, text: "Still wool. Still dry." }] },
   { id: "luma-callout", brand: "LUMA", hook: "Call out the commuter", seconds: 7, ad: "luma-bag", alt: "A tan LUMA bag carried by a man in a blazer, then on the street, in a store and in a studio", cues: hooks[1].cues },
-  { id: "travel", brand: "Travel, You Deserve It", hook: "Leave from behind", seconds: 5, ad: "travel", alt: "A traveller walks down a timber pier and the camera climbs until she is tiny above a reef", cues: [{ t: 0, text: "Your annual leave resets in January." }, { t: 2.4, text: "Just saying." }] },
+  { id: "travel", brand: "Travel, You Deserve It", hook: "Follow her out", seconds: 5, ad: "travel", alt: "A traveler walks down a timber pier and the camera climbs until she is tiny above a reef", cues: [{ t: 0, text: "Your vacation days reset in January." }, { t: 2.4, text: "Just saying." }] },
   { id: "coat", brand: "Harrow", hook: "Five places, one coat", seconds: 9, ad: "long-coat", alt: "A man in a long black coat walks from desert to city to cliff to a sunset pool", cues: [{ t: 0, text: "Rain. Wind. Dinner at eight." }, { t: 4.2, text: "One coat." }] },
   { id: "nobeta", brand: "No Beta", hook: "Let the shirt talk", seconds: 4, alt: "A man in a white No Beta sweatshirt, cutting between full pose and fabric close-ups", cues: [{ t: 0, text: "Says it so you don't have to." }, { t: 2, text: "Heavyweight. Oversized." }] },
-  { id: "camina", brand: "Camina Rivera Realty", hook: "Tour in eight seconds", seconds: 8, ad: "camina-rivera", alt: "Aerial of a pool, a modern house at dusk, a realtor talking to camera and a sold sign", cues: [{ t: 0, text: "Wait until you see the back garden." }, { t: 2.6, text: "Listed this morning." }, { t: 4.8, text: "Four beds, water on two sides." }, { t: 6.5, text: "Told you to call." }] },
+  { id: "camina", brand: "Camina Rivera Realty", hook: "Tour in eight seconds", seconds: 8, ad: "camina-rivera", alt: "Aerial of a pool, a modern house at dusk, a realtor talking to camera and a sold sign", cues: [{ t: 0, text: "Wait until you see the backyard." }, { t: 2.6, text: "Listed this morning." }, { t: 4.8, text: "Four beds, water on two sides." }, { t: 6.5, text: "Told you to call." }] },
   { id: "glow", brand: "Luxe Glow", hook: "A face before a bottle", seconds: 5, ad: "luxe-glow", alt: "A drop of serum slides down a woman's cheek and leads to a glass serum bottle", cues: [{ t: 0, text: "People keep asking what I changed." }, { t: 3.5, text: "One serum. Two drops." }] },
   { id: "course", brand: "AI course", hook: "Teacher to camera", seconds: 6, ad: "ai-course", alt: "An instructor speaks to camera in a classroom, cut with circuit-board graphics", cues: [{ t: 0, text: "You don't need to code for this." }, { t: 2.3, text: "Four weeks. Real work tasks." }, { t: 4.5, text: "First lesson's free." }] },
   { id: "hoodie", brand: "Hoodie launch", hook: "Front, back, done", seconds: 5, alt: "A woman in sunglasses and a black hoodie turns on a leather sofa", cues: [{ t: 0, text: "Heavy enough to hold its shape." }, { t: 2.8, text: "Restocked. Not for long." }] },
@@ -51,7 +51,7 @@ export const ads: Ad[] = [
     test: ["Rain hook against water-test hook", "Price on the last frame against no price", "The stare as frame one"],
   },
   {
-    slug: "travel", brand: "Travel, You Deserve It", sector: "Travel", title: "Five seconds from here", summary: "From walking right behind a traveller to seeing how far away she's got.", seconds: 5, poster: "/img/atoll-walk.jpg", cuts: ["travel"], film: "travel-full", reel: "travel",
+    slug: "travel", brand: "Travel, You Deserve It", sector: "Travel", title: "Five seconds from here", summary: "From walking right behind a traveler to seeing how far away she's got.", seconds: 5, poster: "/img/atoll-walk.jpg", cuts: ["travel"], film: "travel-full", reel: "travel",
     problem: "Travel ads list places. People don't book lists, they book the picture of themselves standing there.",
     angle: "We never see her face, so the viewer can climb in. Start close enough to hear the boards, then pull up until the whole escape fits in one frame.",
     made: ["5-second widescreen spot", "Vertical cut", "Six-slide destination carousel"],
@@ -62,7 +62,7 @@ export const ads: Ad[] = [
       { t: 3.9, name: "Hold", note: "Boat, reef, island, quiet. Room for a price or a place name." },
     ],
     change: "Five seconds is enough to want it and not enough to know where it is. We'd put the place name on screen at second four, because people save what they can search for.",
-    test: ["Leave-days hook against escape hook", "Place name against no place name", "Price per night on the winner"],
+    test: ["Vacation-days hook against escape hook", "Place name against no place name", "Price per night on the winner"],
   },
   {
     slug: "luxe-glow", brand: "Luxe Glow", sector: "Skincare", title: "Skin first, bottle second", summary: "A five-second skincare spot that travels from a woman's cheek to the bottle through a single drop.", seconds: 5, poster: "/img/serum-face.jpg", cuts: ["glow"], film: "glow-full", reel: "glow",
@@ -85,7 +85,7 @@ export const ads: Ad[] = [
     angle: "Sell the commute, not the leather. Show the bag on a body, in a street, doing a job, and let the studio shots prove the finish afterwards.",
     made: ["16-second widescreen film", "Four 7-second vertical ads", "Five-slide feed carousel", "Matching product page"],
     beats: [
-      { t: 0, name: "Tease", note: "A slit of light on the zip. You know it's a product before you know which one." },
+      { t: 0, name: "Tease", note: "A slit of light on the zipper. You know it's a product before you know which one." },
       { t: 4.2, name: "On a person", note: "Straight to someone wearing it. Scale and use, answered in one shot." },
       { t: 6.3, name: "Pattern break", note: "The frame splits into phone screens. New shape, attention resets." },
       { t: 10.4, name: "Second setting", note: "A shop rail, a new wearer. It isn't only a work bag." },
@@ -109,13 +109,13 @@ export const ads: Ad[] = [
       { t: 32.5, name: "Sold", note: "Proof for the next seller, not the last buyer." },
     ],
     change: "The to-camera section runs seven seconds without a cutaway. We'd lay rooms over her voice and split it into three separate posts.",
-    test: ["Garden reveal against street arrival", "Seller-facing cut that opens on the sold sign", "Price on screen against 'message for price'"],
+    test: ["Backyard reveal against street arrival", "Seller-facing cut that opens on the sold sign", "Price on screen against 'message for price'"],
     concept: { href: "/concepts/camina", label: "Open the Camina Rivera site" },
   },
   {
-    slug: "urban-style", brand: "Urban Style", sector: "Fashion", title: "Loud on purpose", summary: "A 32-second streetwear film built on fast cuts, colour and one very pink coat.", seconds: 32, poster: "/img/ur-street.jpg", cuts: ["urban"], film: "urban-full", reel: "urban",
-    problem: "Streetwear buyers skip anything that looks like a catalogue. They're buying who wears it as much as what it is.",
-    angle: "Cast it like a music video. New face, new colour, new street every beat, with the pink coat returning as the thing you remember.",
+    slug: "urban-style", brand: "Urban Style", sector: "Fashion", title: "Loud on purpose", summary: "A 32-second streetwear film built on fast cuts, color and one very pink coat.", seconds: 32, poster: "/img/ur-street.jpg", cuts: ["urban"], film: "urban-full", reel: "urban",
+    problem: "Streetwear buyers skip anything that looks like a catalog. They're buying who wears it as much as what it is.",
+    angle: "Cast it like a music video. New face, new color, new street every beat, with the pink coat returning as the thing you remember.",
     made: ["32-second widescreen film", "7-second vertical ad"],
     beats: [
       { t: 0, name: "Title slam", note: "Type first, at full size, on a red street." },
@@ -157,13 +157,13 @@ export const carousels: { id: string; brand: string; job: string; why: string; s
       { img: "/img/luma-side.jpg", head: "This one spreads the weight.", sub: "Wide crossbody strap, both hands free.", pos: "40% 50%" },
       { img: "/img/luma-studio.jpg", head: "Bottle outside. Laptop inside.", sub: "They should never have met.", pos: "60% 50%" },
       { img: "/img/luma-suit.jpg", head: "Smart enough for the 9am.", pos: "50% 50%" },
-      { img: "", head: "Tap to see all three colours.", sub: "Free returns for 30 days.", tone: "coat" },
+      { img: "", head: "Tap to see all three colors.", sub: "Free returns for 30 days.", tone: "coat" },
     ],
   },
   {
     id: "travel", brand: "Travel, You Deserve It", job: "Built to be saved", why: "Places people save get seen again when they plan. Saves are the metric here, not likes.",
     slides: [
-      { img: "/img/tr-santorini.jpg", head: "5 views worth using leave for", pos: "72% 50%" },
+      { img: "/img/tr-santorini.jpg", head: "5 views worth a vacation day", pos: "72% 50%" },
       { img: "/img/tr-amalfi.jpg", head: "Amalfi, before 9am", sub: "The boats are out. The crowds aren't.", pos: "78% 50%" },
       { img: "/img/tr-wadi.jpg", head: "Wadi Rum at golden hour", sub: "Bring layers. Deserts get cold fast.", pos: "50% 50%" },
       { img: "/img/tr-coast.jpg", head: "Highway 1, roof down", sub: "Drive north to south for the ocean side.", pos: "62% 50%" },
@@ -174,10 +174,10 @@ export const carousels: { id: string; brand: string; job: string; why: string; s
   {
     id: "camina", brand: "Camina Rivera Realty", job: "Built to be shared", why: "One home, four slides, one question at the end that's easy to forward to a partner.",
     slides: [
-      { img: "/img/cam-dusk.jpg", head: "Just listed. Come round the back.", pos: "62% 50%" },
+      { img: "/img/cam-dusk.jpg", head: "Just listed. Come see the backyard.", pos: "62% 50%" },
       { img: "/img/cam-pool.jpg", head: "Yes, the pool stays.", pos: "50% 50%" },
       { img: "/img/cam-living.jpg", head: "Double-height, water view.", sub: "The light does most of the selling.", pos: "45% 50%" },
-      { img: "/img/cam-agent.jpg", head: "Viewings start Saturday.", sub: "Who are you bringing?", pos: "62% 50%" },
+      { img: "/img/cam-agent.jpg", head: "Showings start Saturday.", sub: "Who are you bringing?", pos: "62% 50%" },
     ],
   },
 ];

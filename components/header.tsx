@@ -38,10 +38,10 @@ export function Header() {
             <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined}
               className="font-semibold decoration-amber decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline">{n.label}</Link>
           ))}
-          <Link href="/contact" className="btn btn-amber min-h-11 px-5 py-2">Get my free audit</Link>
+          <Link href="/free-social-media-audit" className="btn btn-amber min-h-11 px-5 py-2">Get my free audit</Link>
         </nav>
         <div className="flex gap-1.5 lg:hidden">
-          <Link href="/contact" className="btn btn-amber min-h-11 px-4 py-2">Free audit</Link>
+          <Link href="/free-social-media-audit" className="btn btn-amber min-h-11 px-4 py-2">Free audit</Link>
           <button type="button" className="btn btn-line min-h-11 px-4 py-2" aria-expanded={open} aria-controls="menu" onClick={() => setOpenOn(open ? null : path)}>{open ? "Close" : "Menu"}</button>
         </div>
       </header>

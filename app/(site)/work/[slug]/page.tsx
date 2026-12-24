@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { AdPlayer } from "@/components/ad-player";
 import { VerticalAd } from "@/components/vertical-ad";
 import { CallToAction } from "@/components/ui";
+import { JsonLd } from "@/lib/ld";
+import { site } from "@/lib/site";
 import { adBySlug, ads, cuts, hooks } from "@/lib/work";
 
 export const dynamicParams = false;
@@ -27,6 +29,7 @@ export default async function CaseStudy({ params }: Props) {
   });
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "VideoObject", name: `${ad.brand}: ${ad.title}`, description: ad.summary, thumbnailUrl: `${site.url}${ad.poster}`, uploadDate: "2026-12-23T00:00:00Z", duration: `PT${ad.seconds}S`, contentUrl: `${site.url}/video/${ad.film}.mp4` }} />
       <header className="on-dark bg-ink pb-16 pt-32 text-white md:pt-40">
         <div className="wrap">
           <h1 className="t-page max-w-[14ch]">{ad.title}</h1>

@@ -1,22 +1,27 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
+import { industries } from "@/lib/industries";
 import { businesses, goals, type Goal } from "@/lib/social";
 
 const tone: Record<Goal, string> = { reach: "bg-ink text-white", trust: "bg-steel text-ink", sale: "bg-amber text-ink" };
 const days = ["Mon", "Wed", "Fri"];
 
 /** Pick a business, see a sample month, open any post. */
-export function MonthPlan() {
-  const [biz, setBiz] = useState(0);
+export function MonthPlan({ only }: { only?: string }) {
+  const [picked, setBiz] = useState(0);
+  const biz = only ? businesses.findIndex((x) => x.id === only) : picked;
   const [at, setAt] = useState(0);
   const b = businesses[biz];
   const post = b.plan[at];
   return (
     <div>
+      {!only && (
       <div role="group" aria-label="Choose a business" className="flex flex-wrap gap-2">
         {businesses.map((x, i) => <button key={x.id} type="button" aria-pressed={i === biz} onClick={() => { setBiz(i); setAt(0); }} className={`min-h-11 rounded-full px-5 font-semibold transition-colors ${i === biz ? "bg-ink text-white" : "bg-white hover:bg-stone"}`}>{x.name}</button>)}
       </div>
-      <div className="mt-7 grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-12">
+      )}
+      <div className={`${only ? "" : "mt-7"} grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-12`}>
         <ol className="grid gap-2">
           {[0, 1, 2, 3].map((w) => (
             <li key={w} className="grid grid-cols-3 gap-2">
@@ -40,6 +45,7 @@ export function MonthPlan() {
             {(Object.keys(goals) as Goal[]).map((g) => <li key={g} className="flex items-center gap-3 font-semibold"><span className={`size-5 rounded ${tone[g]}`} aria-hidden />{goals[g].name}: {b.plan.filter((x) => x.goal === g).length} posts</li>)}
           </ul>
           <p className="mt-6 leading-snug">A sample plan for an invented {b.name.toLowerCase()} account. Yours starts with your customers&apos; questions.</p>
+          {!only && <Link href={`/social-media-management/${industries.find((x) => x.biz === b.id)!.slug}`} className="link mt-3 inline-block">More for {b.name.toLowerCase()}</Link>}
         </div>
       </div>
     </div>

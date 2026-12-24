@@ -1,7 +1,7 @@
 export const services = [
   {
     id: "ugc", name: "UGC videos", line: "Videos that look like a customer made them.",
-    body: "UGC is the kind of video people make for their friends: someone holding a product, showing how it works, reacting to it. People scroll past adverts and stop for that. Send us photos of what you sell and we do the rest: the idea, the script, the video and the captions. You never have to go on camera.",
+    body: "UGC is the kind of video people make for their friends: someone holding a product, showing how it works, reacting to it. People scroll past ads and stop for that. Send us photos of what you sell and we do the rest: the idea, the script, the video and the captions. You never have to go on camera.",
     gets: ["Ideas taken from your reviews and the questions customers ask", "Scripts that sound like talking, not reading", "Several openings for each video, so you can see which one works", "Captions and every size you need, ready to post or run as ads"],
     fit: "You need videos for your feed or ads, and nobody on your team wants to be in them.",
   },

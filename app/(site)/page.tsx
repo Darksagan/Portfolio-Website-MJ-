@@ -26,7 +26,7 @@ const chapters: Chapter[] = [
         <h1 className="t-hero max-w-[11ch]">You get three seconds. We make them sell.</h1>
         <p className="t-2 mt-6 max-w-[21ch] font-bold leading-[1.08] tracking-[-0.03em] md:max-w-[25ch]">UGC videos and social media management for businesses that need customers, not just posts.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/contact" className="btn btn-amber">Get my free audit</Link>
+          <Link href="/free-social-media-audit" className="btn btn-amber">Get my free audit</Link>
           <Link href="/work" className="btn btn-line max-sm:hidden">See the work</Link>
         </div>
       </div>
@@ -70,7 +70,7 @@ const chapters: Chapter[] = [
       <div className="grid items-center gap-6 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <div className="shade">
           <h2 className="t-page">Bring them in.</h2>
-          <p className="lede mt-4 max-w-[28rem]">A comment is a customer at the door. We answer yours in your voice, so nobody turns round and leaves. Pick a business and see.</p>
+          <p className="lede mt-4 max-w-[28rem]">A comment is a customer at the door. We answer yours in your voice, so nobody turns around and leaves. Pick a business and see.</p>
           <Link href="/contact?for=social" className="link mt-4 inline-block max-md:hidden">Ask us to run your accounts</Link>
         </div>
         <Replies />
@@ -83,13 +83,13 @@ export default function Home() {
   const [coat, luma, glow, camina, urban, travel, course] = ["long-coat", "luma-bag", "luxe-glow", "camina-rivera", "urban-style", "travel", "ai-course"].map((s) => adBySlug(s)!);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: site.url, email: site.email, description: site.description, foundingDate: "2019", founder: { "@type": "Person", name: "Marcus Johnson", sameAs: site.linkedin }, areaServed: "Worldwide", knowsAbout: ["UGC videos", "Social media management", "Social media audits"] }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, url: site.url, email: site.email, description: site.description, foundingDate: "2019", founder: { "@type": "Person", name: "Marcus Johnson", sameAs: site.linkedin }, areaServed: { "@type": "Country", name: "United States" }, knowsAbout: ["UGC videos", "Social media management", "Social media audits"] }) }} />
       <Film chapters={chapters} intro />
 
       <section className="on-dark overflow-hidden bg-ink py-24 text-bone md:py-36" id="ugc">
         <div className="wrap grid items-center gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
           <div>
-            <h2 className="t-page max-w-[11ch]">People skip adverts. They watch people.</h2>
+            <h2 className="t-page max-w-[11ch]">People skip ads. They watch people.</h2>
             <p className="lede mt-7 max-w-[36rem]">So we make videos that belong in the feed: a wet jacket at a bus stop, a glass of water over a coat. They feel like a post and work like an ad. You send photos of what you sell, and you never have to go on camera.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact?for=ugc" className="btn btn-amber">Ask about UGC</Link>
@@ -115,7 +115,7 @@ export default function Home() {
           <div className="self-center">
             <h2 className="t-page max-w-[9ch]">First, the free audit.</h2>
             <p className="lede mt-6 max-w-[30rem]">We go through your social accounts and your website, find what&apos;s costing you customers and tell you what to fix first. It&apos;s yours to keep, whether you hire us or not.</p>
-            <Link href="/contact" className="btn btn-ink mt-8">Get my free audit</Link>
+            <Link href="/free-social-media-audit" className="btn btn-ink mt-8">Get my free audit</Link>
           </div>
           <AuditSample />
         </div>

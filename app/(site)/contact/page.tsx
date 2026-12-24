@@ -3,12 +3,12 @@ import { BriefForm } from "@/components/brief-form";
 import { PageHead } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Free social media audit", description: "Send your social accounts and website. We find what is costing you customers and tell you what to fix first, free.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact", description: "Ask about UGC videos or social media management, or send your links for a free social media audit. We reply by email.", alternates: { canonical: "/contact" } };
 
 export default function Contact() {
   return (
     <>
-      <PageHead title="Get your free social media audit." img="/img/head-dusk.jpg" pos="50% 50%"><p>Send your accounts and your website. We&apos;ll find what&apos;s costing you customers and tell you what to fix first. No call to book, nothing to pay.</p></PageHead>
+      <PageHead title="Tell us what you need." img="/img/head-dusk.jpg" pos="50% 50%"><p>Ask about UGC or social media management, or start with the free audit. We reply by email.</p></PageHead>
       <section className="py-16 md:py-24">
         <div className="wrap grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
           <BriefForm />

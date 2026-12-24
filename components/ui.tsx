@@ -27,7 +27,7 @@ export function CallToAction({ title = "See what your page is costing you.", bod
       <div className="shade max-w-[52rem]">
         <h2 className="t-page">{title}</h2>
         <p className="lede mt-6 max-w-[34rem]">{body}</p>
-        <Link href="/contact" className="btn btn-amber mt-8">Get my free audit</Link>
+        <Link href="/free-social-media-audit" className="btn btn-amber mt-8">Get my free audit</Link>
       </div>
     ) }]} />
   );

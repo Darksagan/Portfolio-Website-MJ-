@@ -44,7 +44,7 @@ export default function Services() {
       </section>
       <section className="bg-steel py-20 md:py-28" id="audit">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
-          <div className="self-center"><h2 className="t-1 max-w-[12ch]">Both start with a free audit.</h2><p className="lede mt-5 max-w-[30rem]">So you know what&apos;s wrong before you spend anything, and we know what&apos;s worth making.</p><Link href="/contact" className="btn btn-ink mt-7">Get my free audit</Link></div>
+          <div className="self-center"><h2 className="t-1 max-w-[12ch]">Both start with a free audit.</h2><p className="lede mt-5 max-w-[30rem]">So you know what&apos;s wrong before you spend anything, and we know what&apos;s worth making.</p><Link href="/free-social-media-audit" className="btn btn-ink mt-7">Get my free audit</Link></div>
           <AuditSample />
         </div>
       </section>

@@ -18,7 +18,7 @@ export default function Lore() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl"><Image src={first.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-500 ease-punch group-hover:scale-105" /></div>
             <div><h2 className="t-1">{first.title}</h2><p className="lede mt-4">{first.summary}</p><span className="link mt-5 inline-block">Read it, {first.minutes} minutes</span></div>
           </Link>
-          <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             {rest.map((a) => <Link key={a.slug} href={`/lore/${a.slug}`} className="border-t-4 border-ink pt-5"><h2 className="t-2">{a.title}</h2><p className="mt-3 leading-snug">{a.summary}</p><span className="link mt-4 inline-block">Read it, {a.minutes} minutes</span></Link>)}
           </div>
         </div>

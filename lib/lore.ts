@@ -1,22 +1,53 @@
-export type Block = { h?: string; p?: string; list?: string[] };
-export type Article = { slug: string; title: string; summary: string; minutes: number; img: string; body: Block[] };
+export type Block = { h?: string; p?: string; list?: string[]; links?: [string, string][] };
+export type Article = { slug: string; title: string; summary: string; minutes: number; img: string; date: string; body: Block[] };
 
 export const articles: Article[] = [
   {
-    slug: "four-hooks-one-ad", title: "Write four hooks before you film one ad", minutes: 4, img: "/img/head-skyline.jpg",
+    slug: "how-much-does-social-media-management-cost", title: "How much does social media management cost?", minutes: 4, img: "/img/head-skyline.jpg", date: "2026-12-23",
+    summary: "Real US price ranges for 2026, what moves them up or down, and how to tell if a quote is fair.",
+    body: [
+      { p: "For most small and mid-sized businesses, published 2026 estimates put social media management between about $500 and $5,000 a month. That's a wide range, because 'management' can mean three posts a week or an entire marketing team." },
+      { h: "What agencies really charge" }, { p: "The most useful figures we found come from HeyOrca's October 2026 survey of almost 100 agencies, reported by ContentStudio:" },
+      { list: ["Under $1,000 a month: 31% of agencies", "$1,000 to $2,499: 49%", "$2,500 to $4,999: 9%", "$5,000 or more: 3%"] },
+      { p: "So if you're a local business, a quote somewhere between $1,000 and $2,500 a month is normal for an agency. Freelancers usually start lower." },
+      { h: "What moves the price" },
+      { list: ["How many platforms you want covered", "How much video is made, since video takes the most work", "Whether someone answers comments and messages, or only posts", "Whether paid ads are included. The ad budget itself is nearly always extra"] },
+      { h: "What UGC videos cost" }, { p: "UGC is usually priced per video. Billo's 2026 guide puts newer creators at $75 to $150 a video and the standard rate at $200 to $400. Expect to pay more if you want to run the video as an ad for a long time." },
+      { h: "How to judge a quote" }, { p: "Don't compare prices until you've compared what's in them. Ask how many posts, how many videos, who replies to customers and what happens if you want to stop. A cheap plan that ignores your messages can cost you more than an expensive one that doesn't." },
+      { p: "And be careful with anyone who promises a number of followers. They can't control that, and followers don't pay your rent." },
+      { h: "Sources" }, { p: "Most published prices come from companies that sell these services, so treat them as a guide and not a rule." },
+      { links: [["ContentStudio: social media management cost", "https://contentstudio.io/blog/social-media-management-cost"], ["Sprout Social: social media management cost", "https://sproutsocial.com/insights/social-media-management-cost/"], ["Billo: UGC rates", "https://billo.app/blog/ugc-rates/"]] },
+    ],
+  },
+  {
+    slug: "what-is-ugc", title: "What is UGC, and does your business need it?", minutes: 3, img: "/img/serum-face.jpg", date: "2026-12-23",
+    summary: "User-generated content in plain English: what counts, why it works, and when to spend your money on something else.",
+    body: [
+      { p: "UGC stands for user-generated content. It started out meaning exactly that: photos and videos your customers made and shared without being asked. Today, businesses also use the term for videos made on purpose in that same everyday style." },
+      { p: "Someone holding the product. Someone showing how it works in a real kitchen. No studio, no slogan." },
+      { h: "Why it works" }, { p: "People open their phones to see other people. A video that looks like a post gets a moment's attention that a polished commercial often doesn't. It also answers the practical questions: how big is it, how does it move, would someone like me use it?" },
+      { h: "The two kinds" }, { list: ["Customer content: a real customer's own photo or video. Always ask before you use it.", "Made-to-order UGC: planned, scripted and made for you, in a natural style. This is what most agencies mean, including us."] },
+      { p: "The line that matters is honesty. Made-to-order UGC can show and explain a product. It can't pretend to be a real customer's review." },
+      { h: "When you need it" }, { list: ["You sell something people want to see in use", "You run ads and the same one has been going for months", "Your page is all graphics and no people", "Customers keep asking the same three questions"] },
+      { h: "When you don't" }, { p: "If your messages go unanswered or your link is broken, fix that first. A great video sends people to your door. It doesn't help if nobody opens it." },
+      { p: "Not sure which one you are? That's what our free audit is for." },
+    ],
+  },
+  {
+    slug: "four-hooks-one-ad", title: "Write four hooks before you film one ad", minutes: 4, img: "/img/head-road.jpg", date: "2026-12-23",
     summary: "The cheapest test in marketing is a new first sentence. Here are the four we always write.",
     body: [
       { p: "Most ads are made backwards. Someone writes a full script, films it, edits it, argues about the music, and launches one version. If nobody watches past the opening, all of that work was invisible." },
       { p: "We plan the body once and the opening four times. The body is the expensive part and it rarely needs to change. The opening is a sentence and a shot, and it decides whether the rest gets seen." },
       { h: "Name the pain" }, { p: "'Your tote is wrecking your shoulder.' Say the annoying thing out loud, in the words a customer would use to a friend. Go to your one-star reviews of competitors for these. People are very specific when they're cross." },
       { h: "Call them out" }, { p: "'If you commute with a laptop, watch this.' You'll lose most viewers on purpose. The platform learns faster when the people who stay look like the people who buy." },
-      { h: "Show the result" }, { p: "'One bag. Laptop, bottle, gym kit. Done.' Start at the end. This suits people who already know the category and only need to see that yours works." },
+      { h: "Show the result" }, { p: "'One bag. Laptop, bottle, gym clothes. Done.' Start at the end. This suits people who already know the category and only need to see that yours works." },
       { h: "Open a loop" }, { p: "'There's a reason this pocket is on the outside.' Curiosity is the easiest hook to write and the easiest to abuse. If the answer isn't worth the wait, you've taught people not to trust your next one." },
       { h: "Then hold everything else still" }, { p: "Same body, same offer, same page, same audience. If you change two things at once and the numbers move, you've learned that something happened. That isn't a lesson you can use on Monday." },
     ],
   },
   {
-    slug: "find-the-broken-part", title: "Your ad isn't failing. One part of it is.", minutes: 4, img: "/img/serum-bottle.jpg",
+    slug: "find-the-broken-part", title: "Your ad isn't failing. One part of it is.", minutes: 4, img: "/img/serum-bottle.jpg", date: "2026-12-23",
     summary: "Four numbers, read in order, tell you what to fix. Most people start with the wrong one.",
     body: [
       { p: "'The ad isn't working' is not a diagnosis. An ad is a chain: stop, stay, click, buy. When it fails, it usually fails at one link, and the fix for each link is different." },
@@ -29,7 +60,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "finish-the-sentence", title: "The landing page should finish the ad's sentence", minutes: 3, img: "/img/head-house.jpg",
+    slug: "finish-the-sentence", title: "The landing page should finish the ad's sentence", minutes: 3, img: "/img/head-house.jpg", date: "2026-12-23",
     summary: "Someone tapped because of nine words. Then the page greeted them with a different nine.",
     body: [
       { p: "A person taps an ad about sore shoulders and lands on a headline that says 'Crafted for modern living'. They don't think 'this is a mismatch'. They think 'wrong place', and they're gone." },
@@ -41,7 +72,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "real-ugc", title: "UGC works because it looks like someone meant it", minutes: 4, img: "/img/serum-face.jpg",
+    slug: "real-ugc", title: "UGC works because it looks like someone meant it", minutes: 4, img: "/img/serum-face.jpg", date: "2026-12-23",
     summary: "Shaky footage isn't the point. A person with a reason to talk is. Plus the honesty rules worth knowing.",
     body: [
       { p: "Brands copied the surface of UGC: the selfie angle, the kitchen, the 'okay so'. Then they handed the creator a script written by a committee, and everyone could tell." },

@@ -19,6 +19,7 @@ Requests are sent through Resend by `app/api/request/route.ts`. Set `RESEND_API_
 | Sample month and replies, by business type | `lib/social.ts` |
 | Contact form: options and checks | `lib/request.ts` |
 | Contact form: sending | `app/api/request/route.ts` |
+| Pages for each type of customer | `lib/industries.ts` |
 | Articles and glossary | `lib/lore.ts` |
 | Home page film: chapters, words, scroll length | `app/(site)/page.tsx` |
 | Scroll engine and timeline | `components/film.tsx` |

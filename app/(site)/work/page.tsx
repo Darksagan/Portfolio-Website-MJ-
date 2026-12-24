@@ -26,7 +26,7 @@ export default function Work() {
           <p className="lede mb-12 mt-3 max-w-[40rem]">One carousel to swipe, one to save, one to share. Go on, swipe them.</p>
           <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">{carousels.map((c) => <CarouselPost key={c.id} post={c} />)}</div>
           <h3 className="t-2 mt-20">Local business stories</h3>
-          <p className="mb-8 mt-3 max-w-[40rem]">Concept stories for the kind of cafés, restaurants and trades where the job is simple: say what you do and when you&apos;re open.</p>
+          <p className="mb-8 mt-3 max-w-[40rem]">Concept stories for the kind of cafés, restaurants and contractors where the job is simple: say what you do and when you&apos;re open.</p>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {posts.map((p) => (
               <li key={p.src}><Image src={p.src} alt={p.alt} width={720} height={1280} sizes="(min-width:768px) 22vw, 46vw" className="aspect-[9/16] w-full rounded-xl object-cover" /><p className="mt-2 text-base font-semibold leading-snug">{p.label}</p></li>
