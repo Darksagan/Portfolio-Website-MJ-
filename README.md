@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LTP Media Agency website
 
-## Getting Started
+Next.js 16 (App Router), TypeScript, Tailwind 4. No database. The contact form needs one email key (see below).
 
-First, run the development server:
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build && npm start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Contact form
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requests are sent through Resend by `app/api/request/route.ts`. Set `RESEND_API_KEY` in the host's environment variables (see `.env.example`). Without a key, or if sending fails, visitors get a button that opens their own email with everything filled in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Ads, captions, case studies, carousels, sites | `lib/work.ts` |
+| Services, packages, FAQs | `lib/services.ts` |
+| Sample month and replies, by business type | `lib/social.ts` |
+| Contact form: options and checks | `lib/request.ts` |
+| Contact form: sending | `app/api/request/route.ts` |
+| Articles and glossary | `lib/lore.ts` |
+| Home page film: chapters, words, scroll length | `app/(site)/page.tsx` |
+| Scroll engine and timeline | `components/film.tsx` |
+| Film shots, widescreen and phone (`-m`), and tile previews (`-scrub`) | `public/film/` |
+| Colours, type, motion | `app/globals.css` |
+| Concept client sites | `app/concepts/` |
+| Video and posters | `public/video/` (`name.mp4` plus `name.jpg`) |
 
-## Learn More
+To add a vertical ad: put a 720x1280 MP4 and a JPG poster in `public/video/`, then add an entry to `cuts` in `lib/work.ts`. Captions are timed text in `cues`, so they can be edited without re-exporting video.
 
-To learn more about Next.js, take a look at the following resources:
+To swap a film shot, export it twice (1600x900 and 720x1280) with a keyframe every 4 frames, or scrolling will stutter:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    ffmpeg -i shot.mp4 -an -vf scale=1600:900 -c:v libx264 -crf 25 -g 4 -bf 0 -movflags +faststart public/film/name.mp4

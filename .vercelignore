@@ -1,0 +1,10 @@
+source-footage
+private-notes
+node_modules
+.next
+.env*
+README.md
+AGENTS.md
+CLAUDE.md
+*.tsbuildinfo
+.vercel
